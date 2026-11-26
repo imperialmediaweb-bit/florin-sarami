@@ -5,6 +5,7 @@ import { ArrowIcon } from '@/components/Visuals';
 import Faq from '@/components/Faq';
 import BriefForm from '@/components/BriefForm';
 import LpSticky from '@/components/LpSticky';
+import PresaGalerie from '@/components/PresaGalerie';
 import {
   PRET, PRET_CAZINO, MASURAT_LA, REGIUNI, TOTAL_ZIARE,
   CIFRE, INCLUDE, PASI, FOLOSESTE, NU_PROMITEM, FAQ, ZIARE_FB,
@@ -197,6 +198,13 @@ export default function ComunicatPresaPage() {
               </div>
             ))}
           </div>
+          <div className="pr-jump reveal">
+            <span>Tot pachetul, {PRET} de lei. Fără abonament.</span>
+            <a className="pr-btn pr-btn-wa" href={waPrincipal} target="_blank" rel="noopener noreferrer">
+              💬 Comandă pe WhatsApp
+            </a>
+            <a className="pr-btn pr-btn-ghost" href="#comanda">Completează formularul</a>
+          </div>
         </div>
       </section>
 
@@ -232,6 +240,53 @@ export default function ComunicatPresaPage() {
             de Facebook, ca pe oricare altul. Nu trebuie să ne crezi pe cuvânt — deschide orice ziar
             din listă și citește ce a apărut azi.
           </p>
+
+          {/* capturi reale, făcute de pe prima pagină a fiecărei publicații */}
+          <PresaGalerie />
+          <p className="pr-source" style={{ marginBottom: 34 }}>
+            Capturi de pe prima pagină a publicațiilor. Treci cu mouse-ul ca să se oprească banda,
+            apoi dă click pe oricare ziar ca să-l deschizi.
+          </p>
+
+          {/* dovada de audiență, pe cel mai citit ziar din rețea */}
+          <div className="pr-fb reveal">
+            <div>
+              <h3>Cel mai citit ziar din rețea, pe Facebook</h3>
+              <p>
+                Botoșani Expres, singur, a adunat peste <strong>3,4 milioane de afișări</strong> pe
+                Facebook în ultimele 28 de zile. Articolul tău nu merge doar pe el — se distribuie pe
+                paginile tuturor celor {TOTAL_ZIARE} de publicații.
+              </p>
+              <p className="pr-fb-note">
+                Sursă: statisticile Meta ale paginii, {MASURAT_LA}.{' '}
+                <a href="https://botosaniexpres.ro/" target="_blank" rel="noopener noreferrer nofollow">
+                  Vezi ziarul live ↗
+                </a>
+              </p>
+            </div>
+            <div>
+              <span className="pr-fb-big">3,4 mil.</span>
+              <span style={{ color: '#c6dcff', fontSize: '.95rem' }}>
+                afișări pe Facebook, în 28 de zile, pe o singură publicație
+              </span>
+              <div className="pr-fb-cifre">
+                <div><b>46</b><span>pagini de Facebook în rețea</span></div>
+                <div><b>37.323</b><span>urmăritori, însumat</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="pr-jump reveal">
+            <span>Vrei firma ta în toate {TOTAL_ZIARE}?</span>
+            <a className="pr-btn pr-btn-wa" href={waPrincipal} target="_blank" rel="noopener noreferrer">
+              💬 Comandă pe WhatsApp
+            </a>
+            <a className="pr-btn pr-btn-ghost" href="#comanda">Completează formularul</a>
+          </div>
+
+          <h3 className="center" style={{ margin: '44px 0 18px', fontSize: '1.15rem' }}>
+            Lista completă a celor {TOTAL_ZIARE} de publicații
+          </h3>
           <div className="pr-ziare reveal">
             {REGIUNI.map((r, i) => (
               <details key={r.titlu} open={i === 0}>
@@ -284,7 +339,8 @@ export default function ComunicatPresaPage() {
             <h2 className="h-lg">Ce <span className="grad-text">NU</span> îți promitem</h2>
           </div>
           <p className="pr-intro">
-            Preferăm să știi dinainte ce cumperi, decât să afli după.
+            Preferăm să știi dinainte ce cumperi, decât să afli după. Dacă cineva îți promite mai
+            mult decât scrie aici, întreabă-l cum garantează.
           </p>
           <div className="pr-honest reveal">
             {NU_PROMITEM.map(n => (

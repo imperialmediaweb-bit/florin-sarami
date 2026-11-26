@@ -1379,3 +1379,146 @@ body:has(.admin-root) main { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .pr-blob, .pr-shimmer, .gradient-ring::before, .pr-dot { animation: none; }
 }
+
+/* ── Banda cu capturi reale din ziare ───────────────────── */
+.pr-marquee-wrap { display: grid; gap: 16px; }
+.pr-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.pr-marquee-track {
+  display: flex; gap: 16px; width: max-content;
+  animation: pr-slide 64s linear infinite;
+}
+.pr-marquee.rev .pr-marquee-track { animation-direction: reverse; animation-duration: 76s; }
+.pr-marquee:hover .pr-marquee-track,
+.pr-marquee:focus-within .pr-marquee-track { animation-play-state: paused; }
+@keyframes pr-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.pr-shot {
+  position: relative; flex: none; width: 340px; border-radius: 16px;
+  overflow: hidden; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.pr-shot img { width: 100%; height: 192px; object-fit: cover; object-position: top center; }
+.pr-shot-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 11px 14px; background: var(--surface);
+}
+.pr-shot-bar b { font-size: .92rem; font-family: var(--font-head); }
+.pr-shot-bar em {
+  font-style: normal; font-size: .76rem; font-weight: 600; color: var(--blue-700);
+  opacity: 0; transition: opacity .2s ease;
+}
+.pr-shot:hover {
+  transform: translateY(-6px); border-color: var(--ring);
+  box-shadow: 0 26px 56px -22px rgba(29, 78, 216, .5);
+}
+.pr-shot:hover .pr-shot-bar em { opacity: 1; }
+.pr-shot:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 3px; }
+
+/* ── Dovada Facebook (un singur ziar, în detaliu) ───────── */
+.pr-fb {
+  display: grid; gap: 26px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  background: linear-gradient(140deg, var(--navy-950), var(--navy-800) 60%, #16307a);
+  border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 44px); color: #fff;
+  box-shadow: var(--shadow-glow); overflow: hidden; position: relative;
+}
+.pr-fb::before {
+  content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -160px;
+  background: radial-gradient(circle, rgba(56, 189, 248, .4), transparent 68%); filter: blur(42px);
+}
+.pr-fb > * { position: relative; }
+.pr-fb h3 { color: #fff; font-size: clamp(1.3rem, 3vw, 1.85rem); margin-bottom: 12px; }
+.pr-fb p { color: #c6dcff; font-size: .98rem; }
+.pr-fb-big {
+  font-family: var(--font-head); font-size: clamp(2.8rem, 8vw, 4.6rem); line-height: 1;
+  letter-spacing: -.03em; color: #7dd3fc; display: block; margin-bottom: 6px;
+}
+.pr-fb-cifre { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+.pr-fb-cifre > div {
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 14px; padding: 14px 16px;
+}
+.pr-fb-cifre b { display: block; font-family: var(--font-head); font-size: 1.5rem; color: #fff; }
+.pr-fb-cifre span { font-size: .8rem; color: #a8c8f5; }
+.pr-fb-note { margin-top: 16px; font-size: .8rem; color: #8fb0dd; }
+.pr-fb a { color: #7dd3fc; text-decoration: underline; }
+
+/* ── Bandă de chemare la acțiune, între secțiuni ────────── */
+.pr-jump {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
+  margin-top: 30px; padding: 22px 26px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-soft);
+}
+.pr-jump > span { font-weight: 700; font-size: 1.02rem; }
+.pr-jump .pr-btn { flex: 0 1 auto; padding: 13px 24px; font-size: .96rem; }
+
+@media (max-width: 900px) {
+  .pr-fb { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .pr-marquee { -webkit-mask-image: none; mask-image: none; overflow-x: auto; scrollbar-width: none; }
+  .pr-marquee::-webkit-scrollbar { display: none; }
+  .pr-marquee-track { animation: none; }
+  .pr-shot { width: 272px; }
+  .pr-shot img { height: 154px; }
+  .pr-shot-bar em { opacity: 1; }
+  .pr-fb-cifre { grid-template-columns: 1fr; }
+  .pr-jump { flex-direction: column; align-items: stretch; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-marquee-track { animation: none; }
+  .pr-marquee { overflow-x: auto; }
+}
+
+/* ── Finisaje: grilă în hero, lumină pe butoane, separatoare ── */
+
+/* grilă fină peste aurora, cu stingere spre margini */
+.pr-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(29, 78, 216, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 78, 216, .07) 1px, transparent 1px);
+  background-size: 62px 62px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 38%, #000, transparent 78%);
+          mask-image: radial-gradient(ellipse 85% 65% at 50% 38%, #000, transparent 78%);
+}
+
+/* lumină care trece peste butonul principal */
+.pr-btn-wa { position: relative; overflow: hidden; }
+.pr-btn-wa::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .42), transparent);
+  transform: skewX(-18deg); animation: pr-sheen 4.2s ease-in-out infinite;
+}
+@keyframes pr-sheen { 0% { left: -60%; } 55%, 100% { left: 125%; } }
+
+/* pașii: numărul se aprinde la hover */
+.pr-step { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.pr-step:hover { transform: translateY(-5px); border-color: var(--ring); box-shadow: var(--shadow-glow); }
+.pr-step b { transition: transform .2s ease; }
+.pr-step:hover b { transform: scale(1.08) rotate(-4deg); }
+
+/* cardurile din „ce include”: linie care crește sub titlu la hover */
+.pr-card { position: relative; overflow: hidden; }
+.pr-card::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0;
+  background: var(--grad-brand); transition: width .35s cubic-bezier(.2, .7, .3, 1);
+}
+.pr-card:hover::after { width: 100%; }
+.pr-ico { transition: transform .25s ease; display: inline-block; }
+.pr-card:hover .pr-ico { transform: translateY(-3px) scale(1.12); }
+
+/* separator fin între secțiuni mari */
+.pr-sep {
+  height: 1px; border: 0; margin: 0;
+  background: linear-gradient(90deg, transparent, var(--line) 18%, var(--ring) 50%, var(--line) 82%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-btn-wa::after { animation: none; display: none; }
+}

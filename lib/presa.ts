@@ -102,6 +102,38 @@ export const ZIARE_FB: string[] = [
   ...REGIUNI.flatMap(r => r.ziare.map(z => (z.judet ? `${z.nume} (${z.judet})` : `${z.nume} (național)`))),
 ];
 
+/**
+ * Capturi făcute direct de pe prima pagină a publicațiilor, ca dovadă că
+ * sunt ziare active, nu site-uri goale. Fișierele stau în /public/presa.
+ */
+export type Captura = { fisier: string; nume: string; url: string };
+
+export const CAPTURI: Captura[] = [
+  { fisier: 'botosaniexpres', nume: 'Botoșani Expres', url: 'https://botosaniexpres.ro/' },
+  { fisier: 'galatiexpres', nume: 'Galați Expres', url: 'https://galatiexpres.ro/' },
+  { fisier: 'iasiexpres', nume: 'Iași Expres', url: 'https://iasiexpres.ro/' },
+  { fisier: 'bucurestiexpres', nume: 'București Expres', url: 'https://bucurestiexpres.ro/' },
+  { fisier: 'brasovexpress', nume: 'Brașov Expres', url: 'https://brasovexpress.ro/' },
+  { fisier: 'timisexpres', nume: 'Timiș Expres', url: 'https://xn--timiexpres-xxd.ro/' },
+  { fisier: 'constantaexpres', nume: 'Constanța Expres', url: 'https://xn--constanaexpres-mbf.ro/' },
+  { fisier: 'suceavaexpres', nume: 'Suceava Expres', url: 'https://suceavaexpres.ro/' },
+  { fisier: 'doljexpres', nume: 'Dolj Expres', url: 'https://doljexpres.ro/' },
+  { fisier: 'muresexpres', nume: 'Mureș Expres', url: 'https://muresexpres.ro/' },
+  { fisier: 'romaniaexpres', nume: 'România Expres', url: 'https://romaniaexpres.ro/' },
+  { fisier: 'acunews', nume: 'AcuNews', url: 'https://acunews.ro/' },
+  { fisier: 'vranceaexpres', nume: 'Vrancea Expres', url: 'https://vranceaexpres.ro/' },
+  { fisier: 'aradexpres', nume: 'Arad Expres', url: 'https://aradexpres.ro/' },
+  { fisier: 'prahovaexpres', nume: 'Prahova Expres', url: 'https://prahovaexpres.ro/' },
+  { fisier: 'albaexpres', nume: 'Alba Expres', url: 'https://albaexpres.ro/' },
+  { fisier: 'bihorexpres', nume: 'Bihor Expres', url: 'https://bihorexpres.ro/' },
+  { fisier: 'harghitaexpres', nume: 'Harghita Expres', url: 'https://harghitaexpres.ro/' },
+  { fisier: 'maramuresexpres', nume: 'Maramureș Expres', url: 'https://maramuresexpres.ro/' },
+  { fisier: 'oltexpres', nume: 'Olt Expres', url: 'https://oltexpres.ro/' },
+  { fisier: 'bacauexpress', nume: 'Bacău Expres', url: 'https://bacauexpress.ro/' },
+  { fisier: 'neamtexpres', nume: 'Neamț Expres', url: 'https://neamtexpres.ro/' },
+  { fisier: 'vasluiexpres', nume: 'Vaslui Expres', url: 'https://vasluiexpres.ro/' },
+];
+
 /** Cifre măsurate ale rețelei de publicații. */
 export const CIFRE = [
   { val: 173030, sufix: '', eticheta: 'cititori în ultimele 30 de zile' },
@@ -266,5 +298,37 @@ export const FAQ: { q: string; a: string }[] = [
   {
     q: 'Articolele rămân online permanent?',
     a: 'Da. Nu se șterg după o perioadă, nu expiră și nu plătești nimic ca să rămână. Linkurile din raport funcționează și peste ani.',
+  },
+  {
+    q: 'E legal? Trebuie să scrie undeva că e publicitate?',
+    a: 'Da, e perfect legal — este publicitate în presă, cum cumpără orice firmă. Articolul apare ca material redacțional, nu ca banner. Pentru conținutul care trebuie marcat prin lege (politic, iGaming) punem mențiunea cerută. Emitem factură fiscală și, la cerere, contract de prestări servicii.',
+  },
+  {
+    q: 'Cât durează de când plătesc până apar articolele?',
+    a: 'Maximum 12 ore lucrătoare de la confirmarea încasării și de la primirea materialelor. La plata prin ordin de plată, cronometrul pornește după ce vedem banii în extras — câteva ore lucrătoare, în funcție de bancă. Comanda trimisă seara sau în weekend intră a doua zi lucrătoare.',
+  },
+  {
+    q: 'Pot vedea un exemplu înainte să plătesc?',
+    a: 'Da. Lista celor 50 de publicații e chiar pe această pagină — deschide oricare ziar și citește ce a apărut azi. Dacă vrei să vezi și un articol publicat, sau cum arată raportul final, scrie-ne pe WhatsApp și ți le trimitem înainte să comanzi.',
+  },
+  {
+    q: 'Ce se întâmplă dacă nu-mi place textul scris de voi?',
+    a: 'Îl citești înainte de publicare și ne spui ce vrei schimbat. Nu publicăm nimic fără acordul tău. O rundă de corecturi e inclusă, iar la ajustările mici de după livrare te ajutăm oricum.',
+  },
+  {
+    q: 'Trebuie să plătesc tot înainte?',
+    a: 'Da, publicarea pornește după încasare. Primești factura fiscală pe email imediat ce stabilim comanda, iar contabilitatea ta plătește pe baza ei. Nu-ți cerem nimic înainte să ai factura în mână.',
+  },
+  {
+    q: 'Sunt agenție. Pot comanda pentru clientul meu?',
+    a: 'Da, și o fac multe agenții. Factura o emitem pe firma ta, raportul îl primești tu și îl trimiți mai departe sub numele tău. Dacă ai mai mulți clienți pe lună, scrie-ne — discutăm un tarif pe volum.',
+  },
+  {
+    q: 'Pot publica doar pe un singur ziar, nu pe toate 50?',
+    a: 'Da, se poate. Scrie-ne pe WhatsApp ce județ te interesează și îți spunem tariful pentru o singură publicație. Pachetul de pe această pagină acoperă însă toate cele 50 și iese mult mai ieftin pe publicație.',
+  },
+  {
+    q: 'Ce date îmi trebuie ca să comand?',
+    a: 'Denumirea firmei și CUI-ul, pentru factură. Apoi articolul sau tema lui, până la 3 poze și până la 3 linkuri către site-ul tău. Atât — restul facem noi.',
   },
 ];
