@@ -93,6 +93,15 @@ export const REGIUNI: Regiune[] = [
 
 export const TOTAL_ZIARE = REGIUNI.reduce((n, r) => n + r.ziare.length, 0);
 
+/**
+ * Opțiunile pentru „pe ce ziar vrei promovarea plătită pe Facebook, 3 zile”.
+ * Prima variantă e pentru clientul care nu are o preferință.
+ */
+export const ZIARE_FB: string[] = [
+  'Alegeți voi ziarul potrivit',
+  ...REGIUNI.flatMap(r => r.ziare.map(z => (z.judet ? `${z.nume} (${z.judet})` : `${z.nume} (național)`))),
+];
+
 /** Cifre măsurate ale rețelei de publicații. */
 export const CIFRE = [
   { val: 173030, sufix: '', eticheta: 'cititori în ultimele 30 de zile' },

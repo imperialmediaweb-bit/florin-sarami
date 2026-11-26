@@ -7,7 +7,7 @@ import BriefForm from '@/components/BriefForm';
 import LpSticky from '@/components/LpSticky';
 import {
   PRET, PRET_CAZINO, MASURAT_LA, REGIUNI, TOTAL_ZIARE,
-  CIFRE, INCLUDE, PASI, FOLOSESTE, NU_PROMITEM, FAQ,
+  CIFRE, INCLUDE, PASI, FOLOSESTE, NU_PROMITEM, FAQ, ZIARE_FB,
 } from '@/lib/presa';
 
 // datele firmei și numărul de WhatsApp se schimbă din admin → Setări
@@ -351,6 +351,11 @@ export default function ComunicatPresaPage() {
                 {
                   name: 'articol', label: 'Articolul *', type: 'select', required: true,
                   options: ['Îl am scris, îl trimit eu', 'Scrieți-l voi, pe baza temei (inclus în preț)'],
+                },
+                {
+                  name: 'ziarFb', label: 'Pe ce ziar vrei promovarea pe Facebook (3 zile, inclusă) *',
+                  type: 'select', required: true, full: true,
+                  options: ZIARE_FB,
                 },
                 {
                   name: 'optiuni', label: 'Opțiuni', type: 'checkboxes', full: true,
