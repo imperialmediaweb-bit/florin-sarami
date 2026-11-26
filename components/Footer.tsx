@@ -18,6 +18,7 @@ export default function Footer() {
               <Link href="/editare-video">Editare video</Link>
               <Link href="/portofoliu">Portofoliu</Link>
               <Link href="/redactare-continut">Redactare conținut</Link>
+              <Link href="/comunicat-presa">Comunicat de presă</Link>
               <Link href="/blog">Blog</Link>
               <Link href="/contact">Contact</Link>
             </div>

@@ -8,8 +8,8 @@ import Logo from './Logo';
 const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/despre-noi', label: 'Despre noi' },
-  { href: '/editare-video', label: 'Editare video', dropdown: true },
-  { href: '/redactare-continut', label: 'Redactare conținut' },
+  { href: '/editare-video', label: 'Editare video', dropdown: 'video' },
+  { href: '/redactare-continut', label: 'Redactare conținut', dropdown: 'continut' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -53,7 +53,7 @@ export default function Header() {
         </button>
         <nav className={`nav-links${open ? ' open' : ''}`}>
           {LINKS.map(l =>
-            l.dropdown ? (
+            l.dropdown === 'video' ? (
               <div className="nav-drop" key={l.href}>
                 <Link href={l.href} className={isActive(l.href) || pathname.startsWith('/portofoliu') ? 'active' : ''}>
                   {l.label}
@@ -62,6 +62,16 @@ export default function Header() {
                   <Link href="/editare-video">Servicii editare video</Link>
                   <Link href="/editare-video/podcast-ai">Podcast AI</Link>
                   <Link href="/portofoliu">Portofoliu</Link>
+                </div>
+              </div>
+            ) : l.dropdown === 'continut' ? (
+              <div className="nav-drop" key={l.href}>
+                <Link href={l.href} className={isActive(l.href) || pathname.startsWith('/comunicat-presa') ? 'active' : ''}>
+                  {l.label}
+                </Link>
+                <div className="nav-drop-menu">
+                  <Link href="/redactare-continut">Servicii redactare</Link>
+                  <Link href="/comunicat-presa">Comunicat de presă</Link>
                 </div>
               </div>
             ) : (

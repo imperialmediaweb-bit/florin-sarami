@@ -9,7 +9,13 @@ import { useEffect, useState } from 'react';
  *  - jos, cât timp formularul e pe ecran → ascuns (nu fură apăsările)
  * Cât e vizibil, ridică și butonul plutitor de WhatsApp deasupra lui.
  */
-export default function LpSticky({ label }: { label: string }) {
+export default function LpSticky({
+  label,
+  href = '/oferta-video/brief/',
+}: {
+  label: string;
+  href?: string;
+}) {
   const [heroVisible, setHeroVisible] = useState(true);
   const [briefVisible, setBriefVisible] = useState(false);
   const show = !heroVisible && !briefVisible;
@@ -38,6 +44,6 @@ export default function LpSticky({ label }: { label: string }) {
 
   if (!show) return null;
   return (
-    <a href="/oferta-video/brief/" className="lp-sticky">{label}</a>
+    <a href={href} className="lp-sticky">{label}</a>
   );
 }

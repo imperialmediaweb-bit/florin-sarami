@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/editare-video', priority: 0.9 },
     { path: '/portofoliu', priority: 0.8 },
     { path: '/redactare-continut', priority: 0.9 },
+    { path: '/comunicat-presa', priority: 0.9 },
     { path: '/cere-oferta', priority: 0.9 },
     { path: '/editare-video/podcast-ai', priority: 0.9 },
     { path: '/oferta-video', priority: 0.9 },

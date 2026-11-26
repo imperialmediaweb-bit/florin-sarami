@@ -36,13 +36,17 @@ export default function ScrollFx() {
           const el = entry.target as HTMLElement;
           const target = parseInt(el.dataset.count || '0', 10);
           const suffix = el.dataset.suffix || '';
+          // data-group → separator de mii (173.030); fără el, cifra rămâne
+          // neformatată, ca anii (2020) să nu devină „2.020”
+          const group = el.dataset.group !== undefined;
           const DUR = 1600;
           let t0: number | null = null;
           const tick = (ts: number) => {
             if (t0 === null) t0 = ts;
             const p = Math.min((ts - t0) / DUR, 1);
             const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = Math.round(target * eased) + suffix;
+            const n = Math.round(target * eased);
+            el.textContent = (group ? n.toLocaleString('ro-RO') : String(n)) + suffix;
             if (p < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);

@@ -25,12 +25,22 @@ export default function BriefForm({
   fields,
   mesajLabel = 'Descrie proiectul tău *',
   mesajPlaceholder = 'Spune-ne pe scurt despre proiect...',
+  canalLabel = 'Cum vrei să primești oferta? *',
+  canalPlaceholder = 'Alege cum îți trimitem oferta',
+  submitLabel = 'Trimite brief-ul',
+  nota = '* câmpuri obligatorii. Primești oferta de obicei în aceeași zi lucrătoare.',
+  succesTitlu = 'Brief-ul tău a plecat spre noi!',
 }: {
   formular: string;
   serviciu: string;
   fields: BriefField[];
   mesajLabel?: string;
   mesajPlaceholder?: string;
+  canalLabel?: string;
+  canalPlaceholder?: string;
+  submitLabel?: string;
+  nota?: string;
+  succesTitlu?: string;
 }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -93,7 +103,7 @@ export default function BriefForm({
     return (
       <div className="center" style={{ padding: '40px 10px' }}>
         <div style={{ fontSize: '3rem', marginBottom: 12 }}>🎉</div>
-        <h3 className="h-md">Brief-ul tău a plecat spre noi!</h3>
+        <h3 className="h-md">{succesTitlu}</h3>
         <p style={{ color: 'var(--text-dim)', marginBottom: 8, maxWidth: 480, marginInline: 'auto' }}>
           Mulțumim pentru detalii — cu ele pregătim o ofertă pe măsura proiectului tău. Ce urmează:
         </p>
@@ -137,9 +147,9 @@ export default function BriefForm({
           <input type="tel" name="telefon" required placeholder="07xx xxx xxx" />
         </div>
         <div className="form-field full">
-          <label>Cum vrei să primești oferta? *</label>
+          <label>{canalLabel}</label>
           <select name="canal" required defaultValue="">
-            <option value="" disabled>Alege cum îți trimitem oferta</option>
+            <option value="" disabled>{canalPlaceholder}</option>
             <option>Pe WhatsApp</option>
             <option>Pe email</option>
             <option>Sunați-mă</option>
@@ -201,11 +211,11 @@ export default function BriefForm({
         )}
         <div className="form-field full">
           <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} disabled={status === 'sending'}>
-            {status === 'sending' ? 'Se trimite...' : 'Trimite brief-ul'}
+            {status === 'sending' ? 'Se trimite...' : submitLabel}
           </button>
         </div>
       </div>
-      <p className="form-note">* câmpuri obligatorii. Primești oferta de obicei în aceeași zi lucrătoare.</p>
+      <p className="form-note">{nota}</p>
     </form>
   );
 }
