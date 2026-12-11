@@ -6,8 +6,8 @@
  * aici într-un singur loc și se reflectă peste tot în pagină.
  */
 
-export const PRET = '999';
-export const PRET_CAZINO = '1.499';
+export const PRET = '500';
+export const PRET_CAZINO = '1.000';
 export const MASURAT_LA = '26 noiembrie 2026';
 
 export type Ziar = { nume: string; judet?: string; url: string; da: number };

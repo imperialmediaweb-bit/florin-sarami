@@ -16,7 +16,8 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/comunicat-presa/' },
-  title: `Comunicat de presă în ${TOTAL_ZIARE} de ziare — ${PRET} lei | Sarami Media`,
+  // layout-ul adaugă deja „— Sarami Media” prin template
+  title: `Comunicat de presă în ${TOTAL_ZIARE} de ziare — ${PRET} lei`,
   description:
     `Publicăm articolul firmei tale în ${TOTAL_ZIARE} de ziare online din toată România, în maximum 12 ore lucrătoare. ` +
     `Text diferit pe fiecare publicație, linkuri permanente, raport PDF cu toate aparițiile. ${PRET} lei, factură prin ordin de plată.`,
